@@ -4,7 +4,6 @@ import { Link } from "react-router";
 import lightUpImg from "../../imports/light-up.jpg";
 import gerImg from "../../imports/site_plan.final.jpg";
 import pocheImg from "../../imports/carved.png";
-import atlasImg from "../../imports/poche-atlas.png";
 import sectionImg from "../../imports/section-tile.jpg";
 import seeingImg from "../../imports/seeing-machines.jpg";
 import practiceImg from "../../imports/practice-greenhouse.jpg";
@@ -24,8 +23,6 @@ type Project = {
   alt?: string;
   note?: string;
   natural?: boolean;
-  img2?: string;
-  alt2?: string;
   cap: string;
 };
 
@@ -60,10 +57,9 @@ const PROJECTS: Project[] = [
     pos: [-0.18, 0.46, -0.56],
     href: "https://swfcrpaak.github.io/poche-atlas/",
     linkLabel: "Open atlas ↗",
-    img: atlasImg,
-    alt: "Poché Atlas: 3D point cloud of plans on black, with a preview card for the Sapienza plan",
-    img2: pocheImg,
-    alt2: "Poché plan collage arranged from carved to assembled and habitable to inhabitable",
+    img: pocheImg,
+    natural: true,
+    alt: "Poché plan collage arranged from carved to assembled and habitable to inhabitable",
     cap: "A 3D latent-space atlas of black-and-white poché plans from real buildings, carrying my thesis on poché into machine learning.",
   },
   {
@@ -435,7 +431,6 @@ export function Work() {
             →
           </button>
         </div>
-        {P.img2 && <img src={P.img2} alt={P.alt2 ?? ""} className="w-full aspect-square object-cover block bg-muted" />}
         <nav aria-label="All projects" className="mt-2 border-t border-border pt-3.5 flex flex-col">
           {PROJECTS.map((p, i) => (
             <button

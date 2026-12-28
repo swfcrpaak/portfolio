@@ -7,7 +7,7 @@ Built with React, React Router, Tailwind CSS and Vite. Originally created in Fig
 ## Pages
 
 - `/` — work, shown as a rotating 3D latent space of projects (`src/app/pages/Work.tsx`)
-- `/about` — statement, research threads, skills, CV, contact (`src/app/pages/About.tsx`)
+- `/about` — short bio, contact, CV on request (`src/app/pages/About.tsx`)
 - `/project/touch` — Embodied Geographies: plant and human touch (`src/app/pages/ProjectTouch.tsx`)
 - `/project/3` — Poché in the Library, B.Arch thesis (`src/app/pages/Project3.tsx`)
 
