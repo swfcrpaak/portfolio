@@ -5,9 +5,11 @@ import lightUpImg from "../../imports/light-up.jpg";
 import gerImg from "../../imports/site_plan.final.jpg";
 import pocheImg from "../../imports/carved.png";
 import atlasImg from "../../imports/poche-atlas.png";
+import sectionImg from "../../imports/section-tile.jpg";
+import seeingImg from "../../imports/seeing-machines.jpg";
 import practiceImg from "../../imports/practice-greenhouse.jpg";
 
-type Cat = "Research" | "Installation" | "Media" | "Architecture";
+type Cat = "Research" | "Installation" | "Architecture";
 type Vec3 = [number, number, number];
 
 type Project = {
@@ -20,6 +22,8 @@ type Project = {
   linkLabel: string;
   img?: string;
   alt?: string;
+  note?: string;
+  natural?: boolean;
   img2?: string;
   alt2?: string;
   cap: string;
@@ -30,7 +34,7 @@ const PROJECTS: Project[] = [
     title: "Plant–Human Touch",
     cat: "Research",
     year: "2026–",
-    pos: [-0.62, -0.32, 0.28],
+    pos: [-0.62, -0.52, 0.28],
     href: "/project/touch",
     internal: true,
     linkLabel: "Open project →",
@@ -40,9 +44,13 @@ const PROJECTS: Project[] = [
     title: "Seeing Machines",
     cat: "Research",
     year: "2026",
-    pos: [-0.72, 0.08, -0.34],
+    pos: [-0.72, 0.1, -0.34],
     href: "https://swfcrpaak.github.io/seeing-machines-final",
     linkLabel: "Case study ↗",
+    img: seeingImg,
+    alt: "Six photos retrieved for the query: an aquarium hall, a framed pet picture, two park scenes, a hedgehog on a computer screen, and a hen with chicks",
+    natural: true,
+    note: "Query: “a live animal in its natural habitat”, caption route. The system’s answer was the hedgehog, a picture on a computer screen.",
     cap: "Multimodal retrieval study over a fauna and flora archive, comparing SigLIP image embeddings with caption-based VLM retrieval. How do machines treat living subjects versus taxidermy, prints and paintings? TH Nürnberg.",
   },
   {
@@ -62,7 +70,7 @@ const PROJECTS: Project[] = [
     title: "Light Up",
     cat: "Installation",
     year: "2026",
-    pos: [0.56, -0.42, 0.18],
+    pos: [0.56, -0.49, 0.18],
     href: "https://lightupmcbw.wixsite.com/light-up",
     linkLabel: "Project site ↗",
     img: lightUpImg,
@@ -81,40 +89,32 @@ const PROJECTS: Project[] = [
     cap: "Benjamin Menschel Fellowship research on urban infrastructure, water access and migration in the ger settlements of Ulaanbaatar, Mongolia, shown as an installation at 41 Cooper Gallery, New York.",
   },
   {
-    title: "Can I Bother You",
-    cat: "Media",
-    year: "2020",
-    pos: [0.72, -0.04, -0.42],
-    href: "mailto:park9@alumni.cooper.edu?subject=Can%20I%20Bother%20You",
-    linkLabel: "Ask for documentation",
-    cap: "Film, chatbot and motion tracking, made at The Cooper Union.",
-  },
-  {
     title: "Poché in the Library",
     cat: "Architecture",
     year: "2021",
-    pos: [0.08, 0.7, 0.12],
+    pos: [0.08, 0.67, 0.12],
     href: "/project/3",
     internal: true,
     linkLabel: "Open thesis →",
-    img: pocheImg,
-    alt: "Poché collage matrix of carved and assembled plans",
+    img: sectionImg,
+    alt: "Section through Bryant Park, the underground stacks and the New York Public Library",
     cap: "B.Arch thesis redefining poché through mechanized storage and retrieval in the New York Public Library and its Milstein stacks under Bryant Park.",
   },
   {
     title: "Architecture practice",
     cat: "Architecture",
     year: "2022–2025",
-    pos: [0.42, 0.72, -0.22],
+    pos: [0.42, 0.82, -0.22],
     href: "https://www.dropbox.com/scl/fi/i3thi0g559cckgze10zg5/PORTFOLIO_2026_MJP.pdf?rlkey=5e5n5cu7ruxdf65sxro9xdmnd&st=kih2l125&dl=0",
     linkLabel: "Portfolio PDF ↗",
     img: practiceImg,
+    note: "Rooftop greenhouse. Own model, AI-assisted render.",
     alt: "Rendering of a rooftop greenhouse with planting beds and an outdoor seating area",
     cap: "Project Designer at Superstructures, New York: Revit and Rhino models and drawing sets for restoration projects. Architectural Designer at GKV Architects: feasibility and massing for a 520,000 SF office repositioning.",
   },
 ];
 
-const FILTERS: Array<"All" | Cat> = ["All", "Research", "Installation", "Media", "Architecture"];
+const FILTERS: Array<"All" | Cat> = ["All", "Research", "Installation", "Architecture"];
 const AXIS_LABELS: Array<[Vec3, string]> = [
   [[1.15, 0, 0], "matter"],
   [[-1.15, 0, 0], "data"],
@@ -163,7 +163,6 @@ function Marker({ cat, size, selected }: { cat: Cat; size: number; selected: boo
         width: size,
         height: size,
         borderRadius: round ? "50%" : 0,
-        transform: cat === "Media" ? "rotate(45deg)" : undefined,
         boxShadow: selected ? "0 0 0 4px var(--background), 0 0 0 6px #1D4ED8" : undefined,
       }}
     />
@@ -381,7 +380,7 @@ export function Work() {
 
         <div className="absolute left-6 bottom-5 z-[3000] flex flex-col gap-2.5 pointer-events-none max-w-[520px]">
           <div className="flex flex-wrap gap-[18px] text-[13px]">
-            {(["Research", "Installation", "Media", "Architecture"] as Cat[]).map((c) => (
+            {(["Research", "Installation", "Architecture"] as Cat[]).map((c) => (
               <span key={c} className="inline-flex items-center gap-2">
                 <Marker cat={c} size={10} selected={false} />
                 {c}
@@ -404,7 +403,10 @@ export function Work() {
         </p>
         <h2 className="m-0 text-[28px] leading-tight tracking-tight">{P.title}</h2>
         {P.img ? (
-          <img src={P.img} alt={P.alt ?? ""} className="w-full aspect-[4/3] object-cover block bg-muted" />
+          <figure className="m-0 flex flex-col gap-2">
+            <img src={P.img} alt={P.alt ?? ""} className={`w-full block bg-muted ${P.natural ? "h-auto" : "aspect-[4/3] object-cover"}`} />
+            {P.note && <figcaption className="text-[13px] leading-normal text-muted-foreground">{P.note}</figcaption>}
+          </figure>
         ) : (
           <div className="w-full aspect-[4/3] border border-dashed border-border flex items-center justify-center text-[13px] text-muted-foreground">
             Image to come

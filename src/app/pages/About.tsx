@@ -14,7 +14,7 @@ const WORKS = [
   ["2026", "Light Up, Winner, Munich Creative Business Week pop-up, Königsplatz, Munich. Built the overall light sculpture and visualization prototypes in a 17-person team"],
   ["2026", "Seeing Machines: Life vs Stillness, TH Nürnberg. Multimodal retrieval study over a fauna and flora archive"],
   ["2021", "Tracing Community in Ger Settlement, 41 Cooper Gallery, New York"],
-  ["2020", "Can I Bother You (film, chatbot, motion tracking); Archive of Digital Face Modeling (film), The Cooper Union"],
+  ["2020", "Archive of Digital Face Modeling (film), The Cooper Union"],
 ];
 const AWARDS = [
   ["2026", "Winner, Munich Creative Business Week pop-up competition"],
