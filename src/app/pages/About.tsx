@@ -7,10 +7,13 @@ export function About() {
 
       <div className="flex flex-col gap-5 text-lg leading-relaxed">
         <p>
-          I’m a designer and researcher working between data, spatial media and applied AI. I’m a visiting researcher at the Creative Intelligence Lab, Barcelona Supercomputing Center, and a DAAD scholar in the M.A. Design for Digital Futures at TH Nürnberg.
+          Min Jeong is a designer and researcher in applied AI, working at the intersection of urbanism, speculative design and technology. Her work explores new materialism and AI, with a focus on social and ecological futures.
         </p>
         <p>
-          I trained as an architect at The Cooper Union, where I was a Benjamin Menschel Fellow, and worked as a project designer at Superstructures in New York.
+          Trained as an architect, she uses machine learning to look at materials, buildings and living things. Recent projects compare touch in plants and humans, map architectural plans in a latent space, and test how AI tells living animals from pictures of them.
+        </p>
+        <p>
+          She is a master’s student at TH Nürnberg and a visiting researcher at the Creative Intelligence Lab, Barcelona Supercomputing Center. She holds a Bachelor of Architecture with a minor in literature from The Cooper Union, and is a DAAD scholar and Benjamin Menschel Fellow. She has also worked as an architectural and exhibition designer.
         </p>
       </div>
 
