@@ -4,6 +4,8 @@ import { Link } from "react-router";
 import lightUpImg from "../../imports/light-up.jpg";
 import gerImg from "../../imports/site_plan.final.jpg";
 import pocheImg from "../../imports/carved.png";
+import atlasImg from "../../imports/poche-atlas.png";
+import practiceImg from "../../imports/practice-greenhouse.jpg";
 
 type Cat = "Research" | "Installation" | "Media" | "Architecture";
 type Vec3 = [number, number, number];
@@ -18,6 +20,8 @@ type Project = {
   linkLabel: string;
   img?: string;
   alt?: string;
+  img2?: string;
+  alt2?: string;
   cap: string;
 };
 
@@ -48,6 +52,10 @@ const PROJECTS: Project[] = [
     pos: [-0.18, 0.46, -0.56],
     href: "https://swfcrpaak.github.io/poche-atlas/",
     linkLabel: "Open atlas ↗",
+    img: atlasImg,
+    alt: "Poché Atlas: 3D point cloud of plans on black, with a preview card for the Sapienza plan",
+    img2: pocheImg,
+    alt2: "Poché plan collage arranged from carved to assembled and habitable to inhabitable",
     cap: "A 3D latent-space atlas of black-and-white poché plans from real buildings, carrying my thesis on poché into machine learning.",
   },
   {
@@ -100,6 +108,8 @@ const PROJECTS: Project[] = [
     pos: [0.42, 0.72, -0.22],
     href: "https://www.dropbox.com/scl/fi/i3thi0g559cckgze10zg5/PORTFOLIO_2026_MJP.pdf?rlkey=5e5n5cu7ruxdf65sxro9xdmnd&st=kih2l125&dl=0",
     linkLabel: "Portfolio PDF ↗",
+    img: practiceImg,
+    alt: "Rendering of a rooftop greenhouse with planting beds and an outdoor seating area",
     cap: "Project Designer at Superstructures, New York: Revit and Rhino models and drawing sets for restoration projects. Architectural Designer at GKV Architects: feasibility and massing for a 520,000 SF office repositioning.",
   },
 ];
@@ -423,6 +433,7 @@ export function Work() {
             →
           </button>
         </div>
+        {P.img2 && <img src={P.img2} alt={P.alt2 ?? ""} className="w-full aspect-square object-cover block bg-muted" />}
         <nav aria-label="All projects" className="mt-2 border-t border-border pt-3.5 flex flex-col">
           {PROJECTS.map((p, i) => (
             <button
